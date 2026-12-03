@@ -1,0 +1,11 @@
+{
+  "functions": {
+    "api/page.js": { "includeFiles": "index.html" }
+  },
+  "rewrites": [
+    {
+      "source": "/:slug(shop|ueber-uns|kontakt|lieferung|zahlung|agb|impressum|datenschutz|cookies|widerruf|warenkorb|bestellung|angebot)",
+      "destination": "/api/page?slug=:slug"
+    }
+  ]
+}
