@@ -85,7 +85,7 @@ footer a{display:block;color:#e8ddd4;text-decoration:none;margin:5px 0}
 @media print{header,footer,.noprint{display:none!important}.pg{display:none!important}#devis{display:block!important}.dv{border:0;padding:0}body{background:#fff}body::before{display:none}}
 .fi{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:14px 0 0;font-size:.92rem}.fi dt{color:#c48b5f;font:600 .68rem ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;padding-top:4px}.fi dd{margin:0}.fi a{display:inline;margin:0}
 .fl{font-size:.78rem;line-height:1.6;color:#b9a99c;margin:16px 0 0;padding-top:12px;border-top:1px solid #4a392c}
-@media(max-width:850px){.nav{gap:8px 10px}.logo{order:1;flex:1}.cartbtn{order:2}.srch{display:none}nav{order:3;flex-wrap:wrap;overflow:visible;width:100%;padding-bottom:2px;gap:6px}nav a{white-space:nowrap}}
+@media(max-width:850px){.nav{gap:8px 10px}.logo{order:1;flex:1}.cartbtn{order:2}.srch{display:block;order:4;width:100%;min-height:42px}nav{order:3;flex-wrap:wrap;overflow:visible;width:100%;padding-bottom:2px;gap:6px}nav a{white-space:nowrap}}
 
 /* Visual refresh: chaleureuse, moderne et cohérente avec l’identité bois */
 :root{--bg:#f4ede8;--sf:#fefcfb;--tx:#332a22;--mu:#627267;--g:#533c29;--g2:#efeae6;--o:#b47342;--bd:#e3d7cd;--dk:#2e261f}
@@ -434,3 +434,9 @@ footer a:hover { color: #8e5948; }
   .cart-next__actions { flex-direction: column; }
   .cart-next__actions button { width: 100%; }
 }
+
+/* Garder les éléments de l’en-tête visibles sur fond blanc. */
+.promo-bar{background:#47433f;color:#fff}
+.promo-bar a{color:#fff}
+.cartbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:70px;white-space:nowrap}
+#cnt{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 5px;border-radius:50%;background:#fff;color:#302f2d;font-size:.78rem;font-weight:700;line-height:1}
