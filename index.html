@@ -258,7 +258,7 @@ function hasChk(){return lines().some(function(l){return l[0].chk})}
 var FAM=[["Bûches","Bûches de feuillus durs en 25, 33 ou 50 cm, au stère ou au m³.","Bois de chauffage traditionnel"],["Densifiés","Bûches de bois compressé : packs de 10 ou 12 kg, quarts de palette, demi-palettes et palettes.","Bois compressé"],["Briquettes","Briquettes de bois densifiées RUF en hêtre ou Pini Kay en chêne, au sac de 10 kg ou à la palette.","Briquettes de bois"],["Granulés","Granulés de bois : sacs de 15 kg, lots, demi-palettes, palettes ou livraison en vrac.","Granulés de bois"],["Allumage","Petits bois pour allumer rapidement sans produits chimiques.","Fagots d’allumage"]];
 
 var cat="Tout",qs="",woodUnit=(function(){try{return localStorage.getItem("eln-unit")==="m³"?"m³":"stère"}catch(e){return"stère"}})(),cart={},$=function(i){return document.getElementById(i)};
-function eur(n){return n.toFixed(2).replace(".",",")+" €"}
+function eur(n){return n.toFixed(2).replace(".",",")+" €"} function searchNorm(s){return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ß/g,"ss").toLocaleLowerCase("de")}
 function find(id){return P.filter(function(x){return x.id===id})[0]}
 function priceFor(p,u){return p.conv&&u==="m³"?Math.round(p.p/p.conv*100)/100:p.p}
 function fam(){var K={"Bûches":"b33","Densifiés":"cpal","Briquettes":"bq","Granulés":"gpal","Allumage":"fag"};$("fam").innerHTML=FAM.map(function(f){var l=P.filter(function(p){return p.c===f[0]}),un=function(p){return p.conv?woodUnit:p.u},best=l[0];l.forEach(function(p){if(priceFor(p,un(p))<priceFor(best,un(best)))best=p});var m=priceFor(best,un(best));return '<a class="fcard'+(K[f[0]]?'':' nophoto')+'" href="#boutique" data-cat="'+f[0]+'">'+(K[f[0]]?'<img loading="lazy" decoding="async" src="'+IM[K[f[0]]]+'" alt="">':'<span class="fph" aria-hidden="true">🪵</span>')+'<div><h3>'+f[2]+'</h3><p>'+f[1]+'</p><b>À partir de '+eur(m)+' / '+un(best)+'</b></div></a>'}).join("")}
@@ -282,7 +282,7 @@ function legacyCard(p){var u=p.conv?woodUnit:p.u,price=priceFor(p,u);return '<di
 function shop(){var S=shown();
 $("tabs").innerHTML=["Tout"].concat(CATS).map(function(c){var n=c==="Tout"?S.length:S.filter(function(x){return x.c===c}).length;return '<button class="tab'+(c===cat?' on':'')+'" data-t="'+c+'">'+catName(c)+'<i>'+n+'</i></button>'}).join("");
 var er=$("eb-ref");if(er){er.textContent=S.length+" références en ligne";$("st-ref").textContent=S.length;$("st-fam").textContent=CATS.length}
-var l=S.filter(function(x){if(!(cat==="Tout"||x.c===cat))return false;var t=x.k==="p"?x.p.n+x.p.d:x.g.n+x.g.d+x.g.v.map(function(v){return v.l+" "+v.w}).join(" ");return t.toLowerCase().indexOf(qs)>-1});
+var l=S.filter(function(x){if(!(cat==="Tout"||x.c===cat))return false;var values=x.k==="p"?[x.p.n,x.p.d]:[x.g.n,x.g.d].concat(x.g.v.reduce(function(a,v){a.push(v.l,v.w);return a},[]));values.push(x.c,catName(x.c));var t=values.map(function(s){return s+" "+I18N.t(s)}).join(" ");return searchNorm(t).indexOf(qs)>-1});
 $("rc").textContent=l.length+" résultat"+(l.length>1?"s":"");
 $("grid").innerHTML=l.map(function(x){return x.k==="g"?groupCard(x.g):legacyCard(x.p)}).join("")||'<p>Aucun produit trouvé.</p>'}
 function lines(){return Object.keys(cart).map(function(id){var p=find(id),u=p.conv?woodUnit:p.u;return[p,cart[id],u,priceFor(p,u)]})}
@@ -319,7 +319,7 @@ else if(t.id==="vb"){if(!lines().length){e.preventDefault();warn("Votre panier e
 else if(t.id==="owa"||t.id==="pay-order"){if(orderErr()){e.preventDefault();warn(orderErr())}}
 else if(t.id==="cwa"||t.id==="cml"){if(!$("cn").value.trim()||!$("cm").value.trim()){e.preventDefault();warn("Renseignez votre nom et votre message.")}}});
 document.addEventListener("input",links);
-$("q").addEventListener("input",function(){qs=this.value.toLowerCase();cat="Tout";shop();if(location.hash!=="#boutique")location.hash="boutique"});
+$("q").addEventListener("input",function(){qs=searchNorm(this.value);cat="Tout";shop();if(location.hash!=="#boutique")location.hash="boutique"});
 document.querySelectorAll("[data-im]").forEach(function(e){if(e.dataset.im!=="logo"&&!e.classList.contains("on")){e.loading="lazy";e.decoding="async"}e.src=IM[e.dataset.im]});
 
 function r2(n){return Math.round(n*100)/100}
