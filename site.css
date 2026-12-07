@@ -440,3 +440,11 @@ footer a:hover { color: #8e5948; }
 .promo-bar a{color:#fff}
 .cartbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:70px;white-space:nowrap}
 #cnt{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 5px;border-radius:50%;background:#fff;color:#302f2d;font-size:.78rem;font-weight:700;line-height:1}
+
+/* Parcours mobile : bouton WhatsApp à droite (le texte est aligné à gauche), produits plus vite visibles, tableau du devis lisible */
+@media (max-width: 600px) {
+  .fab { left: auto; right: 12px; }
+  #boutique .stats { display: none; }
+  #dv table { font-size: .78rem; }
+  #dv th, #dv td { padding: 6px 4px; }
+}
