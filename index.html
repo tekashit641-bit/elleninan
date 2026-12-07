@@ -282,7 +282,7 @@ function legacyCard(p){var u=p.conv?woodUnit:p.u,price=priceFor(p,u);return '<di
 function shop(){var S=shown();
 $("tabs").innerHTML=["Tout"].concat(CATS).map(function(c){var n=c==="Tout"?S.length:S.filter(function(x){return x.c===c}).length;return '<button class="tab'+(c===cat?' on':'')+'" data-t="'+c+'">'+catName(c)+'<i>'+n+'</i></button>'}).join("");
 var er=$("eb-ref");if(er){er.textContent=S.length+" références en ligne";$("st-ref").textContent=S.length;$("st-fam").textContent=CATS.length}
-var l=S.filter(function(x){if(!(cat==="Tout"||x.c===cat))return false;var values=x.k==="p"?[x.p.n,x.p.d]:[x.g.n,x.g.d].concat(x.g.v.reduce(function(a,v){a.push(v.l,v.w);return a},[]));values.push(x.c,catName(x.c));var t=values.map(function(s){return s+" "+I18N.t(s)}).join(" ");return searchNorm(t).indexOf(qs)>-1});
+var l=S.filter(function(x){if(!(cat==="Tout"||x.c===cat))return false;var values=x.k==="p"?[x.p.n,x.p.d]:[x.g.n,x.g.d].concat(x.g.v.reduce(function(a,v){a.push(v.l,v.w);return a},[]));values.push(x.c,catName(x.c));var t=values.map(function(s){return s+" "+(window.I18N&&I18N.t?I18N.t(String(s)):"")}).join(" ");return searchNorm(t).indexOf(qs)>-1});
 $("rc").textContent=l.length+" résultat"+(l.length>1?"s":"");
 $("grid").innerHTML=l.map(function(x){return x.k==="g"?groupCard(x.g):legacyCard(x.p)}).join("")||'<p>Aucun produit trouvé.</p>'}
 function lines(){return Object.keys(cart).map(function(id){var p=find(id),u=p.conv?woodUnit:p.u;return[p,cart[id],u,priceFor(p,u)]})}
